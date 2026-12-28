@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SRI,C — Supplier Relationship Intelligence & Continuity | #ScAIpio</title>
+<style>
+  :root {
+    --navy: #0f2537;
+    --navy-light: #1a3a54;
+    --teal: #0d9488;
+    --teal-light: #e6f7f5;
+    --teal-border: #99f6e4;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .title-group h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+
+  .title-group p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-light);
+    color: var(--navy);
+    border: 1px solid var(--teal-border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .badge span.tag {
+    color: var(--teal);
+    font-weight: 800;
+  }
+
+  /* Filter & Problem Solver Bar */
+  .controls-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .control-group label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  select, input {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  select:focus, input:focus {
+    border-color: var(--teal);
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .kpi-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-top: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 0.75rem;
+    color: var(--teal);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  /* Main 3-Column Architecture Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr 340px;
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .panel-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .panel-header span.sub {
+    font-size: 0.72rem;
+    font-weight: 400;
+    text-transform: none;
+    opacity: 0.85;
+  }
+
+  .panel-body {
+    padding: 16px;
+  }
+
+  /* Left Column: Operational Signals */
+  .signal-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .signal-card:hover, .signal-card.active {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+
+  .signal-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .signal-meta {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .engine-box {
+    margin-top: 14px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: #fff;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .engine-box h4 {
+    font-size: 0.9rem;
+    color: #5eead4;
+    margin-bottom: 4px;
+  }
+
+  .engine-box p {
+    font-size: 0.76rem;
+    opacity: 0.9;
+  }
+
+  /* Center Column: Dynamic Relationship Map */
+  .supplier-banner {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .supplier-banner h3 {
+    font-size: 1.02rem;
+    color: var(--navy);
+  }
+
+  .po-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .po-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: var(--navy);
+  }
+
+  .material-groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .mg-column {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fcfdfe;
+  }
+
+  .mg-header {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--navy);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--teal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .role-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 9px;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+
+  .role-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  }
+
+  .role-card.escalation {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .role-card.gap {
+    background: var(--amber-bg);
+    border-color: var(--amber);
+  }
+
+  .role-card.highlight-match {
+    outline: 2px solid var(--teal);
+    background: var(--teal-light);
+  }
+
+  .role-card.escalation.highlight-match {
+    background: var(--navy-light);
+  }
+
+  .role-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--teal);
+  }
+
+  .role-card.escalation .role-top {
+    color: #fbbf24;
+  }
+
+  .role-card.gap .role-top {
+    color: var(--amber);
+  }
+
+  .role-person {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .role-detail {
+    font-size: 0.77rem;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  .role-evidence {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.35);
+    font-size: 0.71rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+
+  .status-active { background: var(--green); }
+  .status-gap { background: var(--amber); }
+
+  /* Right Column: Continuity & Action */
+  .alert-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+
+  .alert-box.warning {
+    background: var(--amber-bg);
+    border-color: var(--amber-border);
+  }
+
+  .alert-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .transition-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 0.78rem;
+  }
+
+  .person-old {
+    color: var(--muted);
+  }
+
+  .person-new {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 10px;
+    transition: opacity 0.15s;
+  }
+
+  .btn:hover {
+    opacity: 0.92;
+  }
+
+  .btn-amber {
+    background: var(--amber);
+    color: #fff;
+  }
+
+  .btn-teal {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+
+  /* Bottom Value Banner */
+  .bottom-banner {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    .bottom-banner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .banner-left {
+    background: #fff;
+    padding: 16px 20px;
+  }
+
+  .banner-left h4 {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .banner-left p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .banner-right {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 20px;
+  }
+
+  .banner-right h4 {
+    font-size: 0.95rem;
+    color: #5eead4;
+  }
+
+  .banner-right p {
+    font-size: 0.86rem;
+    margin-top: 2px;
+  }
+
+  /* Footer Credentials */
+  footer {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 12px;
+    font-size: 0.85rem;
+  }
+
+  footer .author {
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  footer .creds {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 2px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 37, 55, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 560px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+  }
+
+  .modal h3 {
+    color: var(--navy);
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+
+  .email-preview {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .modal-actions .btn {
+    width: auto;
+    margin-top: 0;
+    padding: 8px 16px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-group">
+      <h1>SRI,C: Supplier Relationship Intelligence &amp; Continuity</h1>
+      <p>Operational Intelligence Across Material Groups, Product Lines &amp; POs</p>
+    </div>
+    <div class="badge">
+      <span class="tag">#ScAIpio</span>
+      <span>|</span>
+      <span>AI Unleashed. Human Unlimited.</span>
+    </div>
+  </header>
+
+  <!-- Interactive Filters & Problem Resolver -->
+  <div class="controls-bar">
+    <div class="control-group">
+      <label for="supplierSelect">Enterprise Supplier</label>
+      <select id="supplierSelect">
+        <option value="flowserve">Flowserve (Industrial Pumps &amp; Valves)</option>
+        <option value="ge">GE Vernova / Power Systems</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="mgSelect">Material Group / Product Line</label>
+      <select id="mgSelect">
+        <option value="ALL">All Material Groups</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="issueSelect">Urgent Problem Solver ("Who solves this today?")</label>
+      <select id="issueSelect">
+        <option value="NONE">Select an active issue to highlight owner...</option>
+        <option value="Sales & Quotes">Pricing / Scope Change on RFQ</option>
+        <option value="Manufacturing & Ops">Factory Delay / FAT Inspection Hold</option>
+        <option value="Freight & Logistics">Customs / Shipping Docs / Bill of Lading</option>
+        <option value="Invoicing & Finance">3-Way Match / Invoice Discrepancy</option>
+        <option value="Escalation Contact">Critical Delivery Slip — Executive Escalation</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="searchInput">Search Contact, Role, or PO #</label>
+      <input type="text" id="searchInput" placeholder="e.g., PO #480211, Priya, Valves..." />
+    </div>
+  </div>
+
+  <!-- Live Metrics -->
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">Active Purchase Orders</div>
+      <div class="kpi-value" id="kpiPos">6 POs</div>
+      <div class="kpi-sub" id="kpiPosSub">Across 2 Business Units</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Verified Functional Contacts</div>
+      <div class="kpi-value" id="kpiContacts">7 / 8</div>
+      <div class="kpi-sub">94% Confidence from POs &amp; Emails</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Role Transitions Tracked</div>
+      <div class="kpi-value" id="kpiTransitions">1 Verified</div>
+      <div class="kpi-sub">Zero institutional knowledge lost</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Open Continuity Gaps</div>
+      <div class="kpi-value" id="kpiGaps" style="color: var(--amber);">1 Flagged</div>
+      <div class="kpi-sub" style="color: var(--amber);">Verification email drafted</div>
+    </div>
+  </div>
+
+  <!-- 3-Column Architecture Workspace -->
+  <div class="main-grid">
+    <!-- Left Column: Operational Signals -->
+    <section class="panel">
+      <div class="panel-header">
+        <span>Data Inputs</span>
+        <span class="sub">Operational Signals</span>
+      </div>
+      <div class="panel-body">
+        <div class="signal-card active" data-source="ALL">
+          <div class="signal-title"><span>All Signal Sources</span><span>100%</span></div>
+          <div class="signal-meta">Click any source below to highlight contacts mapped from it.</div>
+        </div>
+        <div class="signal-card" data-source="Quotes">
+          <div class="signal-title"><span>Quotes &amp; RFQs</span><span>14 Docs</span></div>
+          <div class="signal-meta">Maps commercial estimators &amp; application engineers.</div>
+        </div>
+        <div class="signal-card" data-source="PO">
+          <div class="signal-title"><span>Purchase Orders (POs)</span><span>6 Active</span></div>
+          <div class="signal-meta">Binds material groups, plant codes &amp; contract owners.</div>
+        </div>
+        <div class="signal-card" data-source="Email">
+          <div class="signal-title"><span>Emails &amp; Threads</span><span>128 Threads</span></div>
+          <div class="signal-meta">Detects OOO replies, handoffs &amp; escalation chains.</div>
+        </div>
+        <div class="signal-card" data-source="Shipping">
+          <div class="signal-title"><span>Shipping &amp; Invoicing</span><span>32 Docs</span></div>
+          <div class="signal-meta">Identifies logistics coordinators &amp; AR specialists.</div>
+        </div>
+
+        <div class="engine-box">
+          <h4>SRI,C Intelligence Engine</h4>
+          <p>Continuously resolves who owns what across every PO lifecycle stage—so every PO makes the next interaction smarter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Column: Dynamic Relationship Map -->
+    <section class="panel">
+      <div class="panel-header">
+        <span>Dynamic Relationship Map</span>
+        <span class="sub" id="mapSubtitle">Flowserve · Material Groups &amp; Roles</span>
+      </div>
+      <div class="panel-body">
+        <div class="supplier-banner">
+          <div>
+            <h3 id="supplierTitle">Enterprise Supplier: Flowserve</h3>
+            <div style="font-size: 0.78rem; color: var(--muted);" id="supplierDesc">Multi-division industrial flow control equipment</div>
+          </div>
+          <div class="po-pills" id="poPills"></div>
+        </div>
+
+        <div class="material-groups-grid" id="mgGrid"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Continuity & Action -->
+    <section class="panel">
+      <div class="panel-header">
+        <span>Continuity &amp; Action</span>
+        <span class="sub">Live Intelligence</span>
+      </div>
+      <div class="panel-body" id="continuityPanel"></div>
+    </section>
+  </div>
+
+  <!-- Bottom Contrast Banner -->
+  <div class="bottom-banner">
+    <div class="banner-left">
+      <h4>Static Contact List</h4>
+      <p>Tells you who exists.</p>
+    </div>
+    <div class="banner-right">
+      <h4>SRI,C Intelligence</h4>
+      <p>Tells you who can solve this problem, on this order, today. <strong>The knowledge stays.</strong></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="author">Chandrika Konathala</div>
+    <div class="creds">Ex-Saipem &middot; Saudi Aramco Projects &middot; Ex-Borouge (ADNOC Group)</div>
+  </footer>
+</div>
+
+<!-- Verification Email Modal -->
+<div class="modal-backdrop" id="emailModal">
+  <div class="modal">
+    <h3 id="modalTitle">Auto-Drafted Continuity Verification Email</h3>
+    <div class="email-preview" id="emailBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="closeModalBtn">Close</button>
+      <button class="btn btn-teal" id="copyEmailBtn">Copy &amp; Mark Resolved</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DATA = {
+    flowserve: {
+      name: "Enterprise Supplier: Flowserve",
+      desc: "Industrial Pumps & Control Valves · Houston, TX & Global Plants",
+      pos: ["PO #480194 (Pumps)", "PO #480199 (Pumps)", "PO #480211 (Valves)", "PO #480225 (Valves)"],
+      transitions: [
+        {
+          oldName: "Daniel Brooks",
+          oldRole: "Former Account Rep (Left the company)",
+          newName: "James Mercer (Active)",
+          verifiedVia: "Verified via RFQ-9921CC & domain directory",
+          mg: "Pump Packages"
+        }
+      ],
+      gap: {
+        id: "gap-flowserve-1",
+        title: "Unassigned PO #480211: Missing Ops Contact",
+        detail: "Control Valves manufacturing lead left project thread 4 days ago. FAT milestone due in 12 days.",
+        recipient: "Rachel B. (VP Operations, Control Valves)",
+        email: `To: rachel.b@flowserve-example.com
+Cc: procurement-ops@enterprise.com
+Subject: Contact Continuity Confirmation — PO #480211 (Control Valves)
+
+Hi Rachel,
+
+Ahead of the upcoming Factory Acceptance Test (FAT) for Control Valves under PO #480211, our SRI,C continuity check flagged that we do not have an active Manufacturing & Ops lead confirmed on the order thread.
+
+Could you please confirm who is handling production scheduling and FAT coordination for PO #480211 so we can route inspection notices directly?
+
+Best regards,
+Procurement Operations`
+      },
+      groups: [
+        {
+          name: "Pump Packages",
+          code: "MG-204 · Centrifugal & API Pumps",
+          roles: [
+            { role: "Sales & Quotes", person: "Marcus V.", detail: "Commercial Account Lead · +1 (713) 555-0142", source: "Quotes", evidence: "Quote #Q-8841 · 2d ago", status: "active" },
+            { role: "Manufacturing & Ops", person: "Elena K.", detail: "Plant Project Manager (Taneytown)", source: "PO", evidence: "PO #480194 Kickoff", status: "active" },
+            { role: "Freight & Logistics", person: "David S.", detail: "Heavy-Lift Export Coordinator", source: "Shipping", evidence: "BOL #FS-77310", status: "active" },
+            { role: "Invoicing & Finance", person: "Sarah T.", detail: "Milestone Billing Specialist", source: "Shipping", evidence: "INV #90412 Cleared", status: "active" }
+          ]
+        },
+        {
+          name: "Control Valves",
+          code: "MG-309 · Severe Service Valves",
+          roles: [
+            { role: "Escalation Contact", person: "VP Operations, Rachel B.", detail: "Executive Sponsor · Direct Escalation", source: "Email", evidence: "MSA Schedule D", status: "escalation" },
+            { role: "Manufacturing & Ops", person: "Unassigned (Gap Flagged)", detail: "PO #480211 · Action Required", source: "PO", evidence: "Auto-email ready", status: "gap" },
+            { role: "Freight & Logistics", person: "Alex W.", detail: "Air/Sea Freight Desk", source: "Shipping", evidence: "AWB #441-8920", status: "active" },
+            { role: "Invoicing & Finance", person: "Chloe D.", detail: "AR & Retention Accounts", source: "Email", evidence: "Thread #1194", status: "active" }
+          ]
+        }
+      ]
+    },
+    ge: {
+      name: "Enterprise Supplier: GE Vernova / Power",
+      desc: "Turbomachinery, Excitation Controls & Grid Hardware",
+      pos: ["PO #510882 (Turbines)", "PO #510904 (Controls)", "PO #510918 (Spares)"],
+      transitions: [
+        {
+          oldName: "Hannah Lindqvist",
+          oldRole: "Former Spares Specialist (Left the company)",
+          newName: "Omar Farooq (Active)",
+          verifiedVia: "Verified via Order Ack #GE-7741",
+          mg: "Excitation & Controls"
+        }
+      ],
+      gap: {
+        id: "gap-ge-1",
+        title: "Unassigned PO #510904: Missing Freight Lead",
+        detail: "Ex-Works Greenville shipment scheduled next week; customs broker contact not yet linked.",
+        recipient: "Liam Vance (Regional Logistics Manager)",
+        email: `To: liam.vance@gevernova-example.com
+Cc: logistics-desk@enterprise.com
+Subject: Logistics Contact Verification — PO #510904 (Excitation Controls)
+
+Hi Liam,
+
+We are preparing Ex-Works pickup documentation for PO #510904 scheduled for next week. Our records show no assigned Freight & Logistics coordinator on this order line yet.
+
+Please confirm the shipping desk contact who will issue the packing list and commercial invoice.
+
+Thank you,
+Supply Chain Logistics`
+      },
+      groups: [
+        {
+          name: "Gas Turbine Parts",
+          code: "MG-112 · Hot Gas Path & Spares",
+          roles: [
+            { role: "Sales & Quotes", person: "Victor H.", detail: "Senior Commercial Manager", source: "Quotes", evidence: "RFQ #GE-3029", status: "active" },
+            { role: "Manufacturing & Ops", person: "Nadia P.", detail: "Outage & Parts Fulfillment Lead", source: "PO", evidence: "PO #510882", status: "active" },
+            { role: "Freight & Logistics", person: "Carlos M.", detail: "AOG & Expedited Freight", source: "Shipping", evidence: "Packing List #882", status: "active" },
+            { role: "Invoicing & Finance", person: "Brenda L.", detail: "Enterprise Billing Desk", source: "Shipping", evidence: "ERP Match Verified", status: "active" }
+          ]
+        },
+        {
+          name: "Excitation & Controls",
+          code: "MG-418 · Digital Control Panels",
+          roles: [
+            { role: "Escalation Contact", person: "Director Ops, Kenji T.", detail: "Controls Delivery Executive", source: "Email", evidence: "QBR Escalation Matrix", status: "escalation" },
+            { role: "Manufacturing & Ops", person: "Omar Farooq", detail: "Controls Project Engineer", source: "PO", evidence: "PO #510904", status: "active" },
+            { role: "Freight & Logistics", person: "Unassigned (Gap Flagged)", detail: "PO #510904 · Ex-Works Next Week", source: "Shipping", evidence: "Auto-email ready", status: "gap" },
+            { role: "Invoicing & Finance", person: "Tessa G.", detail: "Milestone & Progress Billing", source: "Email", evidence: "Invoice #GE-409", status: "active" }
+          ]
+        }
+      ]
+    }
+  };
+
+  let state = {
+    supplier: "flowserve",
+    mg: "ALL",
+    issue: "NONE",
+    search: "",
+    source: "ALL",
+    resolvedGaps: {}
+  };
+
+  const supplierSelect = document.getElementById("supplierSelect");
+  const mgSelect = document.getElementById("mgSelect");
+  const issueSelect = document.getElementById("issueSelect");
+  const searchInput = document.getElementById("searchInput");
+  const emailModal = document.getElementById("emailModal");
+
+  function populateMgOptions() {
+    const sup = DATA[state.supplier];
+    mgSelect.innerHTML = '<option value="ALL">All Material Groups</option>';
+    sup.groups.forEach(g => {
+      const opt = document.createElement("option");
+      opt.value = g.name;
+      opt.textContent = `${g.name} (${g.code.split("·")[0].trim()})`;
+      mgSelect.appendChild(opt);
+    });
+  }
+
+  function render() {
+    const sup = DATA[state.supplier];
+    const isResolved = !!state.resolvedGaps[sup.gap.id];
+
+    document.getElementById("supplierTitle").textContent = sup.name;
+    document.getElementById("supplierDesc").textContent = sup.desc;
+    document.getElementById("mapSubtitle").textContent = `${supplierSelect.options[supplierSelect.selectedIndex].text.split("(")[0].trim()} · Material Groups & Roles`;
+
+    // KPIs
+    document.getElementById("kpiPos").textContent = `${sup.pos.length} POs`;
+    document.getElementById("kpiPosSub").textContent = `Across ${sup.groups.length} Material Groups`;
+    const totalRoles = sup.groups.reduce((acc, g) => acc + g.roles.length, 0);
+    const activeRoles = isResolved ? totalRoles : totalRoles - 1;
+    document.getElementById("kpiContacts").textContent = `${activeRoles} / ${totalRoles}`;
+    document.getElementById("kpiGaps").textContent = isResolved ? "0 Flagged" : "1 Flagged";
+    document.getElementById("kpiGaps").style.color = isResolved ? "var(--green)" : "var(--amber)";
+
+    // PO Pills
+    const poPills = document.getElementById("poPills");
+    poPills.innerHTML = sup.pos.map(p => `<span class="po-pill">${p}</span>`).join("");
+
+    // Material Groups Grid
+    const mgGrid = document.getElementById("mgGrid");
+    const filteredGroups = sup.groups.filter(g => state.mg === "ALL" || g.name === state.mg);
+
+    mgGrid.innerHTML = filteredGroups.map(group => {
+      const rolesHtml = group.roles.map(r => {
+        const q = state.search.toLowerCase().trim();
+        const matchesSearch = !q ||
+          r.person.toLowerCase().includes(q) ||
+          r.role.toLowerCase().includes(q) ||
+          r.detail.toLowerCase().includes(q) ||
+          group.name.toLowerCase().includes(q);
+
+        if (!matchesSearch) return "";
+
+        const effectiveStatus = (r.status === "gap" && isResolved) ? "active" : r.status;
+        const effectivePerson = (r.status === "gap" && isResolved) ? "Confirmed via Verification Email" : r.person;
+        const effectiveDetail = (r.status === "gap" && isResolved) ? "Routing updated across active PO" : r.detail;
+
+        const isIssueMatch = state.issue !== "NONE" && r.role === state.issue;
+        const isSourceMatch = state.source !== "ALL" && r.source === state.source;
+        const highlightClass = (isIssueMatch || isSourceMatch) ? "highlight-match" : "";
+        const cardTypeClass = effectiveStatus === "escalation" ? "escalation" : (effectiveStatus === "gap" ? "gap" : "");
+
+        return `
+          <div class="role-card ${cardTypeClass} ${highlightClass}">
+            <div class="role-top">
+              <span>${effectiveStatus === "escalation" ? "⚠ " : ""}${r.role}</span>
+              <span>${r.source}</span>
+            </div>
+            <div class="role-person">
+              ${effectiveStatus !== "escalation" ? `<span class="status-dot ${effectiveStatus === "gap" ? "status-gap" : "status-active"}"></span>` : ""}
+              ${effectivePerson}
+            </div>
+            <div class="role-detail">${effectiveDetail}</div>
+            <div class="role-evidence">
+              <span>Mapped: ${r.evidence}</span>
+              ${isIssueMatch ? '<strong style="color: var(--teal);">★ Best Owner</strong>' : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="mg-column">
+          <div class="mg-header">
+            <span>${group.name}</span>
+            <span style="font-size: 0.7rem; font-weight: 600; color: var(--muted);">${group.code.split("·")[0]}</span>
+          </div>
+          ${rolesHtml || '<div style="font-size:0.8rem; color:var(--muted);">No matching roles for filter.</div>'}
+        </div>
+      `;
+    }).join("");
+
+    // Right Column: Continuity & Action
+    const continuityPanel = document.getElementById("continuityPanel");
+    const transitionsHtml = sup.transitions.map(t => `
+      <div class="alert-box">
+        <div class="alert-title">🔄 Role Change Detected · ${t.mg}</div>
+        <div class="transition-row">
+          <div class="person-old">
+            <strong>${t.oldName}</strong><br/>
+            <span>${t.oldRole}</span>
+          </div>
+          <div style="font-weight: 800; color: var(--teal);">&rarr;</div>
+          <div class="person-new">
+            <span>✓ Replacement Identified</span><br/>
+            <strong>${t.newName}</strong>
+          </div>
+        </div>
+        <div style="font-size: 0.73rem; color: var(--muted); margin-top: 7px;">${t.verifiedVia}</div>
+      </div>
+    `).join("");
+
+    const gapHtml = isResolved ? `
+      <div class="alert-box" style="background: var(--green-bg); border-color: #bbf7d0;">
+        <div class="alert-title" style="color: var(--green);">✓ Continuity Gap Resolved</div>
+        <p style="font-size: 0.8rem; color: var(--text);">Verification request sent to <strong>${sup.gap.recipient}</strong>. Contact graph updated.</p>
+        <button class="btn btn-outline" id="resetGapBtn">Re-open Alert</button>
+      </div>
+    ` : `
+      <div class="alert-box warning">
+        <div class="alert-title" style="color: var(--amber);">⚠ Coverage Gap Flagged</div>
+        <div style="font-size: 0.84rem; font-weight: 700; color: var(--navy);">${sup.gap.title}</div>
+        <p style="font-size: 0.78rem; color: var(--text); margin-top: 4px;">${sup.gap.detail}</p>
+        <button class="btn btn-amber" id="openEmailBtn">✉ Review Auto-Drafted Verification Email</button>
+      </div>
+    `;
+
+    continuityPanel.innerHTML = transitionsHtml + gapHtml;
+
+    const openEmailBtn = document.getElementById("openEmailBtn");
+    if (openEmailBtn) {
+      openEmailBtn.addEventListener("click", () => {
+        document.getElementById("modalTitle").textContent = `Verification Email → ${sup.gap.recipient}`;
+        document.getElementById("emailBody").textContent = sup.gap.email;
+        emailModal.classList.add("open");
+      });
+    }
+
+    const resetGapBtn = document.getElementById("resetGapBtn");
+    if (resetGapBtn) {
+      resetGapBtn.addEventListener("click", () => {
+        delete state.resolvedGaps[sup.gap.id];
+        render();
+      });
+    }
+  }
+
+  supplierSelect.addEventListener("change", (e) => {
+    state.supplier = e.target.value;
+    state.mg = "ALL";
+    populateMgOptions();
+    render();
+  });
+
+  mgSelect.addEventListener("change", (e) => {
+    state.mg = e.target.value;
+    render();
+  });
+
+  issueSelect.addEventListener("change", (e) => {
+    state.issue = e.target.value;
+    render();
+  });
+
+  searchInput.addEventListener("input", (e) => {
+    state.search = e.target.value;
+    render();
+  });
+
+  document.querySelectorAll(".signal-card").forEach(card => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll(".signal-card").forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+      state.source = card.dataset.source;
+      render();
+    });
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => {
+    emailModal.classList.remove("open");
+  });
+
+  document.getElementById("copyEmailBtn").addEventListener("click", () => {
+    const sup = DATA[state.supplier];
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(sup.gap.email).catch(() => {});
+    }
+    state.resolvedGaps[sup.gap.id] = true;
+    emailModal.classList.remove("open");
+    render();
+  });
+
+  populateMgOptions();
+  render();
+</script>
+</body>
+</html>
