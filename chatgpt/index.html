@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScAIpio | SRI,C Supplier Intelligence Demo</title>
+<style>
+:root{--navy:#172d40;--navy2:#24445d;--ink:#203040;--muted:#687987;--line:#dce4e9;--bg:#f4f7f9;--white:#fff;--peach:#e9b58f;--green:#18794e;--amber:#9a6500;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:22px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:#35536b;display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:19px;letter-spacing:.3px}.brand small{color:#c5d3dc}.pill{border:1px solid #7890a2;border-radius:30px;padding:5px 11px;font-size:11px;letter-spacing:.08em}
+main{max-width:1120px;margin:28px auto;padding:0 20px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}.eyebrow{color:#567087;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(25px,4vw,36px);line-height:1.12;margin:7px 0}.sub{color:var(--muted);max-width:650px;margin:0}.demo-note{font-size:12px;color:#79530c;background:#fff3d7;border:1px solid #f0dca8;padding:8px 11px;border-radius:9px;white-space:nowrap}
+.controls,.panel,.metric{background:var(--white);border:1px solid var(--line);border-radius:14px}.controls{padding:16px;display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:16px}.field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1}label{font-size:12px;font-weight:700;color:#536574}select,input{font:inherit;border:1px solid #cbd6dd;border-radius:8px;padding:10px 12px;background:white;color:var(--ink)}button{border:0;border-radius:8px;background:var(--navy2);color:white;padding:10px 14px;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.12)}button.secondary{background:#eaf0f4;color:var(--navy)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.metric{padding:15px}.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:27px;margin-top:3px}.metric small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{padding:18px}.panel h2{font-size:17px;margin:0 0 4px}.hint{font-size:12px;color:var(--muted);margin:0 0 14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters button{font-size:12px;padding:7px 11px}.filters button.active{background:var(--navy)}.contact-list{display:flex;flex-direction:column;gap:8px}.contact{width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:10px;display:flex;justify-content:space-between;gap:12px}.contact.selected{border:2px solid #527b9b;padding:11px}.contact b{display:block}.contact small{display:block;color:var(--muted);margin-top:2px}.status{font-size:11px;border-radius:20px;padding:4px 8px;height:max-content;white-space:nowrap;background:#e8f5ee;color:var(--green)}.status.review{background:#fff3d7;color:var(--amber)}.status.gap{background:#fdebea;color:var(--red)}
+.detailbox{background:#f5f8fa;border-radius:10px;padding:14px;margin-top:12px}.detailbox h3{margin:0 0 10px}.detailrow{display:flex;justify-content:space-between;gap:15px;padding:7px 0;border-bottom:1px solid #e1e8ed;font-size:13px}.detailrow:last-child{border:0}.detailrow span{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.alert{border:1px solid #f0dca8;background:#fffaf0;border-radius:10px;padding:13px;margin-top:10px}.alert strong{display:block;margin-bottom:4px}.alert p{margin:0;color:#69572e;font-size:13px}.workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.step{background:#edf2f5;border-radius:10px;padding:13px}.step b{display:block;font-size:13px}.step span{font-size:12px;color:var(--muted)}
+footer{max-width:1120px;margin:18px auto 32px;padding:0 20px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.intro{display:block}.demo-note{display:inline-block;margin-top:12px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.workflow{grid-template-columns:1fr}header{padding:16px 20px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">⌘</div><div><strong>ScAIpio</strong><small>SRI,C · Supplier Relationship Intelligence &amp; Continuity</small></div></div><div class="pill">INTERACTIVE CONCEPT DEMO</div></header>
+<main>
+ <section class="intro"><div><div class="eyebrow">Procurement intelligence</div><h1>Know who can solve the problem.</h1><p class="sub">A contextual view of supplier contacts, transactions and relationship continuity — by material group, product line and purchase order.</p></div><div class="demo-note">Illustrative data · Not connected to live systems</div></section>
+ <section class="controls">
+  <div class="field"><label for="supplier">SUPPLIER</label><select id="supplier"><option>Flowserve</option><option>GE</option></select></div>
+  <div class="field"><label for="group">MATERIAL GROUP</label><select id="group"><option>All material groups</option><option>Pumps</option><option>Valves</option><option>Electrical</option><option>Instrumentation</option></select></div>
+  <div class="field"><label for="search">SEARCH CONTACT / ROLE / PO</label><input id="search" placeholder="e.g. logistics, PO-10482"></div>
+  <button class="secondary" id="reset">Reset filters</button>
+ </section>
+ <section class="metrics">
+  <div class="metric"><span>Verified contact records</span><strong id="verified">4</strong><small>Evidence-backed records</small></div>
+  <div class="metric"><span>Needs attention</span><strong id="attention">2</strong><small>Gaps or review items</small></div>
+  <div class="metric"><span>Material groups</span><strong id="groups">2</strong><small>Represented in this demo</small></div>
+  <div class="metric"><span>PO references</span><strong id="pos">2</strong><small>Illustrative purchase orders</small></div>
+ </section>
+ <section class="layout">
+  <div class="panel"><h2>Relationship map</h2><p class="hint">Select a contact to inspect its role, PO context and evidence source.</p>
+   <div class="filters"><button class="active" data-filter="All">All contacts</button><button data-filter="Verified">Verified</button><button data-filter="Attention">Needs attention</button></div>
+   <div class="contact-list" id="contacts"></div>
+  </div>
+  <div class="panel"><h2>Contact intelligence</h2><p class="hint">Context matters: the right contact depends on the issue and the order.</p>
+   <div id="details"><div class="detailbox">Choose a contact from the relationship map to see its details.</div></div>
+   <div class="alert"><strong>Continuity watch</strong><p>Potential role changes and contact departures can be surfaced from permitted sources. Suggested replacements remain unverified until a person confirms them.</p></div>
+   <div class="actions"><button id="copyEmail">Copy verification email</button><button class="secondary" id="copySummary">Copy selected contact</button></div>
+  </div>
+ </section>
+ <section class="panel" style="margin-top:16px"><h2>From records to action</h2><p class="hint">The concept turns scattered procurement evidence into a usable next step.</p><div class="workflow"><div class="step"><b>01 · Build</b><span>Quotes, POs, emails and shipping documents add relationship context.</span></div><div class="step"><b>02 · Verify</b><span>Contact changes are checked against permitted sources and confirmed.</span></div><div class="step"><b>03 · Act</b><span>Gaps are flagged and a relevant contact-verification email is prepared.</span></div></div></section>
+</main>
+<footer>Concept demonstration only. Supplier names are used as examples; all people, email addresses, purchase orders and statuses shown are fictional. No live ERP, email, shipping or external-source integration is connected. Human verification is required before relying on contact changes.</footer>
+<script>
+const data={
+ Flowserve:[
+ {id:'f1',name:'Alex Morgan',role:'Sales & Account Management',group:'Pumps',po:'PO-10482',status:'Verified',source:'Quotation and PO correspondence',email:'alex.morgan@example.com',context:'Commercial point of contact for the pump package.'},
+ {id:'f2',name:'Sarah Chen',role:'Order Management',group:'Pumps',po:'PO-10482',status:'Verified',source:'Order acknowledgement',email:'sarah.chen@example.com',context:'Coordinates order acknowledgement and order-status queries.'},
+ {id:'f3',name:'David Wilson',role:'Manufacturing & Expediting',group:'Valves',po:'PO-10821',status:'Review needed',source:'Shipping correspondence',email:'david.wilson@example.com',context:'Responsibility for this product line needs reconfirmation.'},
+ {id:'f4',name:'Maria Lopez',role:'Logistics',group:'Pumps',po:'PO-10482',status:'Verified',source:'Shipping documents',email:'maria.lopez@example.com',context:'Logistics contact referenced in shipment documentation.'},
+ {id:'f5',name:'Finance Desk',role:'Invoicing & Accounts Receivable',group:'All material groups',po:'Multiple',status:'Verified',source:'Invoice correspondence',email:'finance@example.com',context:'Shared finance mailbox appearing in invoice correspondence.'},
+ {id:'f6',name:'Unmapped',role:'Quality escalation contact',group:'Valves',po:'PO-10821',status:'Gap identified',source:'No verified contact',email:'Not available',context:'No reliable quality escalation contact is mapped yet.'}
+ ],
+ GE:[
+ {id:'g1',name:'James Carter',role:'Sales & Account Management',group:'Electrical',po:'PO-20514',status:'Verified',source:'Quotation',email:'james.carter@example.com',context:'Commercial point of contact for the electrical package.'},
+ {id:'g2',name:'Priya Shah',role:'Order Management',group:'Electrical',po:'PO-20514',status:'Verified',source:'PO correspondence',email:'priya.shah@example.com',context:'Coordinates order processing and acknowledgement.'},
+ {id:'g3',name:'Robert Lee',role:'Manufacturing',group:'Instrumentation',po:'PO-20711',status:'Review needed',source:'Email correspondence',email:'robert.lee@example.com',context:'Current responsibility needs reconfirmation.'},
+ {id:'g4',name:'Unmapped',role:'Logistics escalation contact',group:'Instrumentation',po:'PO-20711',status:'Gap identified',source:'No verified contact',email:'Not available',context:'No verified logistics escalation contact is mapped.'}
+ ]};
+let activeFilter='All',selectedId='f1';
+const $=id=>document.getElementById(id);
+function current(){return data[$('supplier').value]}
+function selected(){return current().find(c=>c.id===selectedId)||current()[0]}
+function render(){
+ const supplier=$('supplier').value, group=$('group').value, q=$('search').value.toLowerCase();
+ const rows=current(); const verified=rows.filter(c=>c.status==='Verified').length, attention=rows.length-verified;
+ $('verified').textContent=verified;$('attention').textContent=attention;
+ $('groups').textContent=new Set(rows.map(c=>c.group)).size;
+ $('pos').textContent=new Set(rows.map(c=>c.po)).size;
+ const filtered=rows.filter(c=>(group==='All material groups'||c.group===group||c.group==='All material groups')&&(activeFilter==='All'||(activeFilter==='Verified'?c.status==='Verified':c.status!=='Verified'))&&[c.name,c.role,c.group,c.po,c.source].join(' ').toLowerCase().includes(q));
+ $('contacts').innerHTML=filtered.length?filtered.map(c=>`<button class="contact ${c.id===selectedId?'selected':''}" data-id="${c.id}"><span><b>${c.name}</b><small>${c.role} · ${c.group} · ${c.po}</small></span><span class="status ${c.status==='Review needed'?'review':c.status==='Gap identified'?'gap':''}">${c.status}</span></button>`).join(''):'<p class="hint">No contacts match these filters.</p>';
+ document.querySelectorAll('.contact').forEach(b=>b.addEventListener('click',()=>{selectedId=b.dataset.id;renderDetails();renderListSelection()}));
+ renderDetails();
+}
+function renderListSelection(){document.querySelectorAll('.contact').forEach(b=>b.classList.toggle('selected',b.dataset.id===selectedId))}
+function renderDetails(){
+ const c=selected();if(!c){$('details').innerHTML='';return}
+ const badge=c.status==='Verified'?'Verified record':c.status;
+ $('details').innerHTML=`<div class="detailbox"><h3>${c.name}</h3><div class="detailrow"><span>Responsibility</span><b>${c.role}</b></div><div class="detailrow"><span>Material group</span><b>${c.group}</b></div><div class="detailrow"><span>Related PO</span><b>${c.po}</b></div><div class="detailrow"><span>Evidence source</span><b>${c.source}</b></div><div class="detailrow"><span>Email</span><b>${c.email}</b></div><div class="detailrow"><span>Record status</span><b>${badge}</b></div><p style="font-size:13px;margin:12px 0 0">${c.context}</p></div>`;
+}
+function copy(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert('Copied to clipboard.')).catch(()=>fallback(text))}else fallback(text)}
+function fallback(text){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('Copied to clipboard.')}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('supplier').addEventListener('change',()=>{selectedId=current()[0].id;$('group').value='All material groups';$('search').value='';render()});
+$('group').addEventListener('change',render);$('search').addEventListener('input',render);
+$('reset').addEventListener('click',()=>{activeFilter='All';$('group').value='All material groups';$('search').value='';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='All'));render()});
+$('copyEmail').addEventListener('click',()=>copy(`Subject: Supplier contact verification\n\nPlease confirm the current points of contact for sales, order management, manufacturing, quality, logistics and finance, including escalation contacts, for our relevant purchase orders.\n\nThank you.`));
+$('copySummary').addEventListener('click',()=>{const c=selected();copy(`Supplier: ${$('supplier').value}\nContact: ${c.name}\nRole: ${c.role}\nMaterial group: ${c.group}\nPO: ${c.po}\nStatus: ${c.status}\nEvidence: ${c.source}\nEmail: ${c.email}`)});
+render();
+</script>
+</body>
+</html>

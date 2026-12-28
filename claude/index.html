@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SRIC: who handles what</title>
+<meta name="claude:search" content="Clickable demo of SRIC, a supplier contact relationship map concept for procurement. Pick a purchase order, see who handles each stage, simulate a contact leaving and add documents to fill gaps. White and gold, made-up sample data.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2b2620;--mute:#6f675a;--gold:#a8831f;--line:#e4d5ab;--tint:#fbf6e9}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px}
+.brand{text-align:right;color:var(--gold);font-weight:600}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:12px 0 6px}
+h1{font-size:2rem}h2{font-size:1.3rem}
+p{margin:6px 0}small{color:var(--mute)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 12px}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+ol{list-style:none;padding:0;margin:16px 0}
+li{position:relative;padding:0 0 8px 30px}
+li:before{content:"";position:absolute;left:8px;top:0;bottom:0;border-left:2px solid var(--line)}
+li:after{content:"";position:absolute;left:2px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+li.gap:after{background:var(--bg);border:2px dashed var(--gold)}
+li button{width:100%;text-align:left}
+#card{background:var(--tint);border-top:3px solid var(--gold);padding:16px;min-height:170px}
+textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+a{color:var(--ink);align-self:center}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Procurement Perspectives</div>
+<h1>One supplier. Who handles what?</h1>
+<p>SRIC, a ScAIpio concept. Choose an order, then tap the stage where you need help.</p>
+<small>Northfield Flow &amp; Power and all its people are made up.</small>
+<div class="row" id="pos"></div>
+<ol id="route"></ol>
+<div id="card" aria-live="polite"></div>
+<div class="row">
+<button id="leave">Simulate: this contact leaves</button>
+<button id="doc">Add a shipping notice</button>
+<button id="reset">Reset demo</button>
+</div>
+<p><em>Every PO should make the next interaction smarter.</em></p>
+<footer><strong>Chandrika Konathala</strong><br><small><i>Ex-Saipem · Saudi Aramco Projects · Ex-Borouge (ADNOC Group)</i></small></footer>
+</main>
+<script>
+const stages=["Sales","Order management","Manufacturing","Quality","Logistics","Finance"];
+const P=(name,role,source,backup,boss)=>({name,role,source,backup,boss});
+const make=()=>[
+{label:"PO 1041 · Pumps",c:[
+P("Elena Rossi","Account manager","Quote, March 2026","Sam Okafor","Regional sales director"),
+P("Priya Nair","Order coordinator","Order acknowledgment","Tom Becker","Order desk manager"),
+P("Marco Bianchi","Production planner","Progress report","Ana Silva","Plant manager"),
+P("Jin Park","Inspection lead","Inspection notice","Omar Haddad","Quality manager"),
+null,
+P("Grace Liu","Billing analyst","Invoice","Peter Novak","Finance controller")]},
+{label:"PO 1188 · Valves",c:[
+P("David Kim","Valve sales engineer","Quote, June 2026","Lucia Ortiz","Product line director"),
+P("Hannah Weiss","Order coordinator","Order acknowledgment","Tom Becker","Order desk manager"),
+P("Ravi Menon","Production planner","Email thread","Ana Silva","Plant manager"),
+null,null,
+P("Grace Liu","Billing analyst","Invoice","Peter Novak","Finance controller")]}];
+let data=make(),po=0,st=0;
+const $=id=>document.getElementById(id);
+function btn(text,on,fn){const b=document.createElement("button");b.textContent=text;if(on!==null)b.setAttribute("aria-pressed",on);b.onclick=fn;return b}
+function draw(){
+const d=data[po],c=d.c[st];
+$("pos").replaceChildren(...data.map((x,i)=>btn(x.label,i==po,()=>{po=i;draw()})));
+$("route").replaceChildren(...stages.map((s,i)=>{const l=document.createElement("li"),x=d.c[i];if(!x)l.className="gap";l.append(btn(s+": "+(x?x.name+(x.check?" (to verify)":""):"no contact yet"),i==st,()=>{st=i;draw()}));return l}));
+$("card").innerHTML=c?`<h2>${c.name}</h2><p>${c.role}, ${stages[st].toLowerCase()}</p><p><b>Known from:</b> ${c.source}</p><p><b>Backup:</b> ${c.backup||"none yet"}<br><b>Escalate to:</b> ${c.boss}</p>${c.check?'<p><b>Unconfirmed replacement.</b> Check with the supplier before relying on it.</p><button id="ok">Mark as verified</button>':""}`:`<h2>Gap found</h2><p>No ${stages[st].toLowerCase()} contact is on record for this order. Ask the supplier now, before it becomes urgent.</p><button id="mail">Draft email to find the contact</button>`;
+if(!c)$("mail").onclick=()=>draft(d,stages[st].toLowerCase());
+if(c&&c.check)$("ok").onclick=()=>{c.check=false;c.source="Confirmed by supplier";draw()};
+$("leave").disabled=!c||!c.backup;
+$("doc").disabled=!!d.c[4];
+}
+function draft(d,stage){
+const to=d.c[0],order=d.label.split(" · ")[0];
+const subject=order+": "+stage+" contact needed";
+const body="Hi "+to.name.split(" ")[0]+",\n\nCould you tell me who handles "+stage+" for "+order+"? Please share their name, role, business email and phone, plus a backup contact.\n\nThank you";
+$("mail").outerHTML='<p><b>To:</b> '+to.name+', '+to.role.toLowerCase()+'<br><b>Subject:</b> '+subject+'</p><textarea id="text" rows="8" aria-label="Email message"></textarea><div class="row"><a id="open" target="_blank" rel="noopener">Open in email app</a><button id="copy">Copy email</button></div>';
+$("text").value=body;
+const link=()=>$("open").href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent($("text").value);
+$("text").oninput=link;link();
+$("copy").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText("Subject: "+subject+"\n\n"+$("text").value);b.textContent="Copied"}catch(x){$("text").select();b.textContent="Text selected, copy it now"}};
+}
+$("leave").onclick=()=>{const c=data[po].c[st];Object.assign(c,{name:c.backup,backup:"",source:"Backup on record, after "+c.name+" left",check:true});draw()};
+$("doc").onclick=()=>{data[po].c[4]=P("Noah Fischer","Freight coordinator","Shipping notice","","Logistics manager");st=4;draw()};
+$("reset").onclick=()=>{data=make();po=st=0;draw()};
+draw();
+</script>
+</body>
+</html>
